@@ -289,7 +289,7 @@
     <div class="detail-card" id="detailCard"></div>
   </div>
 
-  <footer id="foot">Cairn · by Michael Cerpa · Forecast, alerts &amp; permit availability: live (NOAA · Recreation.gov) · Routes: curated · Trip reports: quoted &amp; linked from High Sierra Topix · <a href="https://mcerpa.com" style="color:inherit">← mcerpa.com</a><br>
+  <footer id="foot">Cairn · by Michael Cerpa · Forecast, alerts &amp; permit availability: live (NOAA · Recreation.gov) · Search &amp; ask: Claude, with a keyword fallback · Routes: curated · Trip reports: quoted &amp; linked from High Sierra Topix · <a href="https://mcerpa.com" style="color:inherit">← mcerpa.com</a><br>
     <span style="opacity:.7;font-size:9.5px">Trailhead photos via Wikimedia Commons — Dusy Basin © Josh Steinitz/NileGuide (CC BY 2.0) · Little Lakes Valley &amp; Sabrina Basin © Jeffrey Pang (CC BY 2.0) · Big Pine Lakes © Jim Morefield (CC BY-SA 2.0) · Cottonwood Lakes © Marty B (CC BY-SA 2.0) · Duck Pass © The Fun Chronicles (CC0) · Thousand Island Lake © Dcrjsr (CC BY 3.0) · Lyell Canyon © Kaitymh (CC BY-SA 4.0).</span></footer>
 </div>
 
@@ -704,11 +704,11 @@ function renderAISearch(ai){
   const list=ai.routeIds.map(id=>ROUTES.find(r=>r.id===id)).filter(Boolean);
   const empty=$("#emptyState");
   if(list.length===0){
-    empty.innerHTML=`<b>None of these routes fit that.</b>${ai.note?" "+ai.note:""} Here's the full list.`;
+    empty.innerHTML=`<b>None of these routes fit that.</b>${ai.note?" "+esc(ai.note):""} Here's the full list.`;
     empty.classList.add("show");
     renderHome();
   }else{
-    if(ai.note){empty.innerHTML=ai.note;empty.classList.add("show");}
+    if(ai.note){empty.innerHTML=esc(ai.note);empty.classList.add("show");}
     else empty.classList.remove("show");
     renderHome(list);
   }
@@ -792,7 +792,7 @@ function showParsed(parsed,subText){
   const keys=Object.keys(parsed);
   if(keys.length===0){band.classList.remove("show");return;}
   pills.innerHTML=keys.map(k=>
-    `<span class="pill" data-k="${k}"><span class="k">${k}</span><span class="v">${parsed[k]}</span><span class="x" title="remove">×</span></span>`
+    `<span class="pill" data-k="${esc(k)}"><span class="k">${esc(k)}</span><span class="v">${esc(parsed[k])}</span><span class="x" title="remove">×</span></span>`
   ).join("");
   band.classList.add("show");
 }
